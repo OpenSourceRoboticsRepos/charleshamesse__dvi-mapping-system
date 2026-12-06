@@ -10,17 +10,17 @@ ros: ROS 1 Noetic
 upstream_docker: none
 replication_files: CLAUDE.md, Dockerfile, docker/entrypoint.sh, docker/run_demo.sh, docker/make_synthetic_bag.py, docker/evaluate.py, docker/synthetic_k4a.yaml, docker/k4a_headless.launch
 base_image: osrf/ros:noetic-desktop-full
-gpu_required: no
-data: synthetic (generated in the container: 40 s textured-room DVI bag, IMU 200 Hz + JPEG RGB 15 Hz + depth cloud 15 Hz, ~150 MB; Bunker DVI dataset share is offline)
-demo: synthetic Azure-Kinect-like bag played through feature_tracker + vins_estimator + dvi_ms (ESIKF: IMU propagation, VIO correction, depth scan-to-map), /vilain_odometry compared with ground truth (ATE)
+gpu_required: "no"
+data: "synthetic (generated in the container: 40 s textured-room DVI bag, IMU 200 Hz + JPEG RGB 15 Hz + depth cloud 15 Hz, ~150 MB; Bunker DVI dataset share is offline)"
+demo: "synthetic Azure-Kinect-like bag played through feature_tracker + vins_estimator + dvi_ms (ESIKF: IMU propagation, VIO correction, depth scan-to-map), /vilain_odometry compared with ground truth (ATE)"
 run_command: docker build --progress=plain -t osrr/charleshamesse__dvi-mapping-system:demo . && docker run --rm --name osrr_dvims -e ROS_DOMAIN_ID=185 osrr/charleshamesse__dvi-mapping-system:demo
 result: partial
-result_detail: synthetic 40 s / 26 m trajectory: dvi_ms 600/600 poses, ATE RMSE 0.014 m (depth-inertial ablation 0.017 m), RESULT: PASS; but the VINS-Mono front-end diverges on the synthetic data (ATE 400 m), so the VIO branch is not validated, and no real data (dataset share dead)
+result_detail: "synthetic 40 s / 26 m trajectory: dvi_ms 600/600 poses, ATE RMSE 0.014 m (depth-inertial ablation 0.017 m), RESULT: PASS; but the VINS-Mono front-end diverges on the synthetic data (ATE 400 m), so the VIO branch is not validated, and no real data (dataset share dead)"
 fixes: Bunker DVI dataset share returns "Share not found" -> synthetic data generator; dvi_ms CMakeLists misses message-generation dependency -> build dvi_ms_generate_messages_cpp first; scipy 1.3 lacks Rotation.as_matrix -> shim; headless launch without rviz; config copy with 640x360 intrinsics, no td/rolling shutter, /tmp output paths; ROS master on port 11485
 image_size: 5.83 GB
 build_minutes: 4
 work_minutes: 75
-date: 2026-12-06
+date: "2026-12-06"
 ---
 
 ## Summary
