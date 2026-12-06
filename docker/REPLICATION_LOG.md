@@ -96,7 +96,8 @@ The dvi_ms orientation matched the ground-truth relative rotation to about 0.01 
 ## How to reproduce
 
 ```bash
-cd /data/ecervera/OSRR/RAL/2024/repos/charleshamesse__dvi-mapping-system
+git clone -b osrr-replication https://github.com/OpenSourceRoboticsRepos/charleshamesse__dvi-mapping-system.git
+cd charleshamesse__dvi-mapping-system
 docker build --progress=plain -t osrr/charleshamesse__dvi-mapping-system:demo .
 docker run --rm --name osrr_dvims -e ROS_DOMAIN_ID=185 osrr/charleshamesse__dvi-mapping-system:demo
 docker run --rm --name osrr_dvims -e MODE=di osrr/charleshamesse__dvi-mapping-system:demo        # VIO off
